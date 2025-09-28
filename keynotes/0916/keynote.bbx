@@ -1,0 +1,170 @@
+\ProvidesFile{keynote.bbx}[2025/06/01 Custom simplified biblatex style]
+
+\RequireBibliographyStyle{authoryear}
+\DeclareNameAlias{author}{family-given}
+% Use non-deprecated biblatex name macros
+\renewcommand*{\mkbibnamefamily}[1]{#1}
+\renewcommand*{\mkbibnamegiven}[1]{}
+
+
+% Utilities for substring checks
+\RequirePackage{xstring}
+% Map verbose venue names to acronyms
+\newcommand{\VenueAcronym}[1]{%
+  % Start with the original string and progressively override when a match is found
+  \def\VenueTemp{#1}%
+  % Detokenized copy to neutralize braces and capitalization protection
+  \edef\VenueDetok{\detokenize{#1}}%
+  % Conferences
+  \IfSubStr{#1}{CVPR}{\def\VenueTemp{CVPR}}{}%
+  \IfSubStr{#1}{Conference on Computer Vision and Pattern Recognition}{\def\VenueTemp{CVPR}}{}%
+  \IfSubStr{#1}{IEEE/CVF Conference on Computer Vision and Pattern Recognition}{\def\VenueTemp{CVPR}}{}%
+  \IfSubStr{#1}{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition}{\def\VenueTemp{CVPR}}{}%
+  \IfSubStr{\VenueDetok}{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition}{\def\VenueTemp{CVPR}}{}%
+  \IfSubStr{\VenueDetok}{Proceedings of the {IEEE}/{CVF} Conference on Computer Vision and Pattern Recognition}{\def\VenueTemp{CVPR}}{}%
+  \IfSubStr{#1}{ICCV}{\def\VenueTemp{ICCV}}{}%
+  \IfSubStr{#1}{International Conference on Computer Vision}{\def\VenueTemp{ICCV}}{}%
+  \IfSubStr{#1}{IEEE/CVF International Conference on Computer Vision}{\def\VenueTemp{ICCV}}{}%
+  \IfSubStr{#1}{Proceedings of the IEEE/CVF International Conference on Computer Vision}{\def\VenueTemp{ICCV}}{}%
+  \IfSubStr{\VenueDetok}{Proceedings of the IEEE/CVF International Conference on Computer Vision}{\def\VenueTemp{ICCV}}{}%
+  \IfSubStr{\VenueDetok}{Proceedings of the {IEEE}/{CVF} International Conference on Computer Vision}{\def\VenueTemp{ICCV}}{}%
+  \IfSubStr{#1}{ECCV}{\def\VenueTemp{ECCV}}{}%
+  \IfSubStr{#1}{European Conference on Computer Vision}{\def\VenueTemp{ECCV}}{}%
+  \IfSubStr{#1}{Proceedings of the European Conference on Computer Vision}{\def\VenueTemp{ECCV}}{}%
+  \IfSubStr{\VenueDetok}{Proceedings of the European Conference on Computer Vision}{\def\VenueTemp{ECCV}}{}%
+  \IfSubStr{#1}{NeurIPS}{\def\VenueTemp{NeurIPS}}{}%
+  \IfSubStr{#1}{Advances in Neural Information Processing Systems}{\def\VenueTemp{NeurIPS}}{}%
+  \IfSubStr{\VenueDetok}{Advances in Neural Information Processing Systems}{\def\VenueTemp{NeurIPS}}{}%
+  \IfSubStr{#1}{ICLR}{\def\VenueTemp{ICLR}}{}%
+  \IfSubStr{#1}{International Conference on Learning Representations}{\def\VenueTemp{ICLR}}{}%
+  \IfSubStr{#1}{Proceedings of the International Conference on Learning Representations}{\def\VenueTemp{ICLR}}{}%
+  \IfSubStr{\VenueDetok}{International Conference on Learning Representations}{\def\VenueTemp{ICLR}}{}%
+  \IfSubStr{#1}{ICML}{\def\VenueTemp{ICML}}{}%
+  \IfSubStr{#1}{International Conference on Machine Learning}{\def\VenueTemp{ICML}}{}%
+  \IfSubStr{#1}{Proceedings of the International Conference on Machine Learning}{\def\VenueTemp{ICML}}{}%
+  \IfSubStr{\VenueDetok}{International Conference on Machine Learning}{\def\VenueTemp{ICML}}{}%
+  \IfSubStr{#1}{AAAI}{\def\VenueTemp{AAAI}}{}%
+  \IfSubStr{#1}{Association for the Advancement of Artificial Intelligence}{\def\VenueTemp{AAAI}}{}%
+  \IfSubStr{#1}{Proceedings of the AAAI Conference on Artificial Intelligence}{\def\VenueTemp{AAAI}}{}%
+  \IfSubStr{\VenueDetok}{Proceedings of the AAAI Conference on Artificial Intelligence}{\def\VenueTemp{AAAI}}{}%
+  \IfSubStr{#1}{Conference on Computer Vision and Pattern Recognition Workshops}{\def\VenueTemp{CVPRW}}{}%
+  \IfSubStr{#1}{IEEE International Geoscience and Remote Sensing Symposium}{\def\VenueTemp{IGARSS}}{}%
+  \IfSubStr{#1}{IGARSS}{\def\VenueTemp{IGARSS}}{}%
+  \IfSubStr{\VenueDetok}{IEEE International Geoscience and Remote Sensing Symposium}{\def\VenueTemp{IGARSS}}{}%
+  % Journals (common RS venues)
+  \IfSubStr{#1}{Geoscience and Remote Sensing Magazine}{\def\VenueTemp{GRSM}}{}%
+  \IfSubStr{#1}{GRSM}{\def\VenueTemp{GRSM}}{}%
+  \IfSubStr{#1}{Transactions on Geoscience and Remote Sensing}{\def\VenueTemp{TGRS}}{}%
+  \IfSubStr{#1}{IEEE Transactions on Geoscience and Remote Sensing}{\def\VenueTemp{TGRS}}{}%
+  \IfSubStr{#1}{Geoscience and Remote Sensing}{\def\VenueTemp{TGRS}}{}%
+  \IfSubStr{#1}{TGRS}{\def\VenueTemp{TGRS}}{}%
+  \IfSubStr{#1}{ISPRS Journal}{\def\VenueTemp{ISPRS}}{}%
+  \IfSubStr{#1}{ISPRS Journal of Photogrammetry and Remote Sensing}{\def\VenueTemp{ISPRS}}{}%
+  \IfSubStr{#1}{ISPRS}{\def\VenueTemp{ISPRS}}{}%
+  \IfSubStr{#1}{Earth System Science Data}{\def\VenueTemp{ESSD}}{}%
+  \IfSubStr{#1}{ESSD Discussions}{\def\VenueTemp{ESSD}}{}%
+  \IfSubStr{#1}{ESSD}{\def\VenueTemp{ESSD}}{}%
+  \IfSubStr{\VenueDetok}{Geoscience and Remote Sensing Magazine}{\def\VenueTemp{GRSM}}{}%
+  \IfSubStr{\VenueDetok}{IEEE Transactions on Geoscience and Remote Sensing}{\def\VenueTemp{TGRS}}{}%
+  \IfSubStr{\VenueDetok}{ISPRS Journal of Photogrammetry and Remote Sensing}{\def\VenueTemp{ISPRS}}{}%
+  % ACM
+  \IfSubStr{#1}{ACM Trans. Spatial Algorithms Syst.}{\def\VenueTemp{ACM TSAS}}{}%
+  \IfSubStr{#1}{Spatial Algorithms Syst.}{\def\VenueTemp{ACM TSAS}}{}%
+  \IfSubStr{#1}{ACM Transactions on Spatial Algorithms and Systems}{\def\VenueTemp{ACM TSAS}}{}%
+  \IfSubStr{\VenueDetok}{ACM Transactions on Spatial Algorithms and Systems}{\def\VenueTemp{ACM TSAS}}{}%
+  % Output (make robust outside this macro)
+  \expandafter\def\expandafter\VenueResult\expandafter{\VenueTemp}%
+  \VenueResult
+}
+
+
+\DeclareFieldFormat[article,inproceedings,book,misc,online,report,incollection,phdthesis,mastersthesis]{title}{#1}
+% clickable link formatting for doi/url (shown as short 'link')
+\DeclareFieldFormat{doi}{\href{https://doi.org/#1}{URL}}
+\DeclareFieldFormat{url}{\href{#1}{URL}}
+
+% prefer DOI; fallback to URL
+\newbibmacro*{publink}{%
+  \iffieldundef{doi}
+    {\iffieldundef{url}{}{\printfield{url}}}%
+    {\printfield{doi}}}
+% venue: prefer booktitle, else journal title, else publisher, else organization (raw -> acronym)
+\newbibmacro*{venue}{%
+  \iffieldundef{booktitle}
+    {\iffieldundef{journaltitle}
+       {\iffieldundef{publisher}
+          {\iffieldundef{organization}{}{{\printlist{organization}}}}%
+          {{\printlist{publisher}}}}%
+       {\printtext{\VenueAcronym{\thefield{journaltitle}}}}}%
+    {\printtext{\VenueAcronym{\thefield{booktitle}}}}}
+% Format venue-related fields with acronyms
+\DeclareFieldFormat{journaltitle}{\VenueAcronym{#1}}
+\DeclareFieldFormat{booktitle}{\VenueAcronym{#1}}
+\DeclareListFormat{publisher}{\VenueAcronym{#1}}
+\DeclareListFormat{organization}{\VenueAcronym{#1}}
+\DeclareFieldFormat{year}{#1}
+% Remove final punctuation for compact on-slide refs
+\renewcommand*{\finentrypunct}{}
+% Compact driver: First Author, Title, Venue, Year, URL
+\DeclareBibliographyDriver{misc}{%
+  \printnames{author}%
+  \setunit{\addcomma\space}%
+  \printfield{title}%
+  \setunit{\addcomma\space}%
+  \usebibmacro{venue}%
+  \setunit{\addcomma\space}%
+  \printfield{year}%
+  \setunit{\addcomma\space}%
+  \usebibmacro{publink}%
+  \finentry
+}
+\DeclareBibliographyDriver{inproceedings}{%
+  \printnames{author}%
+  \setunit{\addcomma\space}%
+  \printfield{title}%
+  \setunit{\addcomma\space}%
+  \usebibmacro{venue}%
+  \setunit{\addcomma\space}%
+  \printfield{year}%
+  \setunit{\addcomma\space}%
+  \usebibmacro{publink}%
+  \finentry
+}
+\DeclareBibliographyDriver{article}{%
+  \printnames{author}%
+  \setunit{\addcomma\space}%
+  \printfield{title}%
+  \setunit{\addcomma\space}%
+  \usebibmacro{venue}%
+  \setunit{\addcomma\space}%
+  \printfield{year}%
+  \setunit{\addcomma\space}%
+  \usebibmacro{publink}%
+  \finentry
+}
+
+
+
+
+\renewbibmacro*{journal+issuetitle}{%
+  \iffieldundef{journaltitle}
+    {}
+    {\printfield{journaltitle}\setunit{\addcomma\space}}%
+  \printfield{year}}
+
+\renewbibmacro*{booktitle+year}{%
+  \iffieldundef{booktitle}
+    {}
+    {\printfield{booktitle}\setunit{\addcomma\space}}%
+  \printfield{year}}
+
+\renewbibmacro*{title}{\printfield{title}}
+
+\AtEveryBibitem{%
+  \clearfield{eprint}%
+  \clearfield{eprinttype}%
+  \clearfield{eprintclass}%
+  \clearfield{urldate}%
+  \clearfield{note}%
+  \clearfield{address}%
+}

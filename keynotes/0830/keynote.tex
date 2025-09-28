@@ -1,0 +1,96 @@
+\documentclass[aspectratio=169]{beamer}
+% \pdfpagewidth=1920bp
+% \pdfpageheight=1080bp
+
+% No navigation or headline
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{bibliography item}{}
+\usepackage{booktabs} % For \toprule, \midrule, \bottomrule
+\usepackage{multirow}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{tikzpagenodes}    
+\usetikzlibrary{calc} 
+\definecolor{progressouter}{RGB}{220,220,220}   % background of the bar
+\definecolor{progressinner}{RGB}{30,144,255}    % foreground (filled) part
+\graphicspath{{assets/}}
+
+% --- Biblatex setup ---
+\usepackage[
+  backend=biber,
+  style=keynote,      % <-- Your custom .bbx/.cbx style must be in TEXINPUTS or project folder
+  citestyle=keynote,
+  maxbibnames=1,
+  uniquename=false,
+  sorting=none
+]{biblatex}
+\addbibresource{references.bib}
+
+% Reference formatting
+\renewcommand*{\bibfont}{\fontsize{5}{6}\selectfont}
+\newcommand{\bottomleftrefs}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south west, xshift=1pt, yshift=1pt] at (current page.south west) {%
+      \parbox{0.95\linewidth}{
+        \setlength{\bibitemsep}{0pt plus 0.3ex}
+        \printbibliography[heading=none]
+      }
+    };
+  \end{tikzpicture}%
+}
+
+% ── redefine footline to include a progress‐bar and slide number at top right ─────────────
+\setbeamertemplate{footline}{%
+  % 1) draw the bar itself
+  \begin{tikzpicture}[remember picture,overlay]
+    % full‐width light bar
+    \fill[progressouter]
+      (current page.south west) rectangle 
+      ($(current page.south east)+(0,3pt)$);
+    % filled portion proportional to slide number
+    \fill[progressinner]
+      (current page.south west) rectangle
+      ($ (current page.south west)!\insertframenumber/\inserttotalframenumber!(current page.south east)+(0,3pt)$);
+  \end{tikzpicture}%
+  % 2) push content up so it doesn’t overlap the bar
+  \vspace*{11pt}%
+  % 3) your original footline (without slide number minipage)
+  \leavevmode%
+  \begin{minipage}[b]{0.60\paperwidth}
+    \vspace{0.2em}
+    {\fontsize{8}{10}\selectfont \textsf{\ifdefined\slidebib \slidebib \fi}}
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[b]{0.26\paperwidth}
+    \vspace{0.2em}
+    \raggedleft
+    {\fontsize{9}{11}\selectfont \textrm{\copyright~\the\year~\insertauthor}}
+  \end{minipage}%
+  % 4) slide number at top right
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[font=\scriptsize, text=black, anchor=north east] at ($(current page.north east)+(-0.7em,-0.7em)$) {\insertframenumber/\inserttotalframenumber};
+  \end{tikzpicture}%
+}
+
+\newcommand{\slidebib}{}
+
+% Metadata (replace with your information)
+\title[]{Cross-Modality Remote Sensing Vision Language Model}
+\subtitle{Overview}
+\author[Sakura]{Sakura}
+\institute[institute]{School of Earth Sciences, Zhejiang University}
+\date{\today\\\small\texttt{bili\_sakura@zju.edu.cn}}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% Place your slides here:
+\scriptsize
+\input{slides}
+
+\end{document}

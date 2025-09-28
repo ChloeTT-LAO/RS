@@ -1,0 +1,24 @@
+[submodule "libs/Qwen2.5-VL"]
+	path = libs/Qwen2.5-VL
+	url = https://ghfast.top/https://github.com/QwenLM/Qwen2.5-VL.git
+
+[submodule "libs/Qwen3"]
+	path = libs/Qwen3
+	url = https://ghfast.top/https://github.com/QwenLM/Qwen3.git
+
+[submodule "libs/TEOChat"]
+	path = libs/TEOChat
+	url = https://ghfast.top/https://github.com/ermongroup/TEOChat.git
+
+[submodule "libs/BRIGHT"]
+	path = libs/BRIGHT
+	url = https://ghfast.top/https://github.com/ChenHongruixuan/BRIGHT
+
+[submodule "libs/DOFA"]
+	path = libs/DOFA
+	url = https://ghfast.top/https://github.com/zhu-xlab/DOFA
+
+[submodule "libs/torchgeo"]
+	path = libs/torchgeo
+	url = https://ghfast.top/https://github.com/torchgeo/torchgeo
+	

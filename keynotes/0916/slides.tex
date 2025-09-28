@@ -1,0 +1,211 @@
+% slides for 16 Sep 2025 onboarding keynote
+
+\begin{refsection}
+  \begin{frame}{Background}
+    \centering
+    \adjustbox{width=0.75\linewidth,trim={0 {.1\height} 0 {.1\height}},clip}{\includegraphics{assets/bg.pdf}}
+
+    \vspace{0.5em}
+    \small
+    \textbf{General domain VLMs fail to do cross-modality inference.}\\
+    \textit{Image Source: RSCC~\parencite{chenRSCCLargeScaleRemote2025} and BRIGHT~\parencite{essd-2025-269}}
+    \bottomleftrefs
+  \end{frame}
+\end{refsection}
+
+\begin{refsection}
+  \begin{frame}{Background}
+    \renewcommand{\slidebib}{}
+    
+    \begin{itemize}
+      \item Disaster response demands rapid, cross-sensor situational awareness.
+      \item Deep learning now underpins many operational assessment pipelines.
+      \item We typically have pre-event optical imagery, yet rely on post-event SAR for immediacy.
+      \item Objective: Build a multimodal, answer-ready foundation model for response teams.
+    \end{itemize}
+
+
+    
+    \begin{equation*}
+      T_{\text{answer}} = f_\theta(I_{\text{pre}}, I_{\text{post}}, T_{\text{prompt}})
+    \end{equation*}
+    \vspace{-1em}
+    
+    \begin{itemize}
+      \item[] where $I_{\text{pre}}$ is an RGB image ($I_{\text{pre}} \in \mathbb{R}^{3 \times W \times H}$) and $I_{\text{post}}$ is a SAR image ($I_{\text{post}} \in \mathbb{R}^{2 \times W \times H}$).
+    \end{itemize}
+    
+    \begin{figure}
+      \centering
+      \includegraphics[width=0.7\linewidth]{assets/disasterm3.png}
+      \caption{DisasterM3~\parencite{wangDisasterM3RemoteSensing2025}: A recent multi-modal, multi-task foundation model for disaster response in remote sensing.}
+    \end{figure}
+    \bottomleftrefs
+  \end{frame}
+\end{refsection}
+
+\begin{refsection}
+  \begin{frame}{Related Work - RS-VLMs}
+    \renewcommand{\slidebib}{\parencite{huRSGPTRemoteSensing2025,soniEarthDialTurningMultisensory2025b,liuRemoteCLIPVisionLanguage2024,irvinTEOChatLargeVisionLanguage2025,huangEarthStyleCrossModality2025}}
+    \begin{table}[ht]
+      \centering
+      \begin{tabular}{p{0.32\linewidth}p{0.20\linewidth}p{0.35\linewidth}}
+        \toprule
+        Work & Year & Highlight \\
+        \midrule
+        RSGPT~\parencite{huRSGPTRemoteSensing2025} & 2023-2025 & Remote-sensing chat VLM with instruction tuning. \\
+        GeoChat~\parencite{kuckrejaGeoChatGroundedLarge2024} & 2024 & Grounded large VLM for remote sensing; strong performance on disaster scenarios. \\
+        TEOChat~\parencite{irvinTEOChatLargeVisionLanguage2025} & 2024-2025 & Temporal EO assistant supporting multi-image dialogues. \\
+        SkyEyeGPT~\parencite{zhanSkyEyeGPTUnifyingRemote2025} & 2024-2025 & Unified RS vision-language model with large-scale instruction tuning. \\
+        VHM~\parencite{pangVHMVersatileHonest2025a} & 2025 & Versatile, honest multimodal model for EO and disaster response. \\
+        EarthDial~\parencite{soniEarthDialTurningMultisensory2025b} & 2025 & Multisensory EO foundation model for cross-modal alignment. \\
+        \bottomrule
+
+
+      \end{tabular}
+      \caption{Key vision-language milestones across the remote sensing community.}
+    \end{table}
+    
+    \bottomleftrefs
+  \end{frame}
+\end{refsection}
+
+\begin{refsection}
+  \begin{frame}{Related Work - RS-STVLMs}
+    \renewcommand{\slidebib}{\parencite{liuRemoteSensingSpatiotemporal2025}}
+    \begin{minipage}[c]{0.5\linewidth}
+      \begin{figure}
+        \centering
+        \includegraphics[width=\linewidth]{assets/timeline.png}
+        \caption{Timeline of RS-STVLMs, illustrating the field’s rapid ascent~\parencite{liuRemoteSensingSpatiotemporal2025}.}
+      \end{figure}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.45\linewidth}
+      \small
+      \begin{itemize}
+        \item We outline the evolution of representative tasks and show how LLMs are reshaping the RS-STVLM landscape.
+      \end{itemize}
+    \end{minipage}
+    \bottomleftrefs
+  \end{frame}
+\end{refsection}
+
+
+\begin{refsection}
+  \begin{frame}{Related Work - AI for Disaster Response}
+
+    \renewcommand{\slidebib}{\parencite{guptaWebsite2025,chenWebsite2025,zhengWebsite2025}}
+    \begin{table}[ht]
+      \centering
+      \begin{tabular}{p{0.25\linewidth}p{0.30\linewidth}p{0.32\linewidth}}
+        \toprule
+        Name & Education & Highlight \\
+        \midrule
+        \href{https://scholar.google.com/citations?hl=zh-CN\&user=jBnA45cAAAAJ}{Chenyang Liu} & Beihang University (Ph.D. Student) & A leading researcher in remote sensing vision-language models and multimodal learning; author of the first survey on RS-STVLMs. \\
+        \addlinespace
+        \href{https://scholar.google.com/citations?user=4Cdwp_MAAAAJ}{Ritwik Gupta} & UC Berkeley (Ph.D. Candidate) & Technical Director at DIU; researches computer vision for chaotic environments and dual-use AI governance. \\
+        \addlinespace
+        \href{https://scholar.google.com/citations?user=XOk4Cf0AAAAJ}{Hongruixuan Chen} & The University of Tokyo (Ph.D. Candidate), Wuhan University (M.E.) & Creator of the BRIGHT dataset; researches multimodal change detection for disaster response. \\
+        \addlinespace
+        \href{https://scholar.google.com/citations?user=CREpn_AAAAAJ}{Zhuo Zheng} & Stanford (Postdoc), Wuhan University (Ph.D.) & Co-lead of IEEE GRSS WG-MIA; researches Earth vision and spatiotemporal intelligence. \\
+        \bottomrule
+      \end{tabular}
+      \caption{Key researchers in AI for disaster response and remote sensing.}
+    \end{table}
+        
+    \bottomleftrefs
+  \end{frame}
+\end{refsection}
+
+\begin{refsection}
+  \begin{frame}{Methodology Overview}
+    \renewcommand{\slidebib}{\parencite{wangQwen2VLEnhancingVisionLanguage2024,xiongDOFACLIPMultimodalVisionLanguage2025,baiQwenVLVersatileVisionLanguage2023}}
+    \begin{figure}
+      \centering
+      \begin{minipage}[t]{0.38\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{assets/qwen2vl.png}
+      \end{minipage}%
+      \hfill
+      \begin{minipage}[t]{0.6\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{assets/qwenvl.png}
+      \end{minipage}
+      \caption{Left: ViT-MLP-LLM architecture from Qwen2-VL~\parencite{wangQwen2VLEnhancingVisionLanguage2024}. We will replace the original vision encoder with DOFA-CLIP~\parencite{xiongDOFACLIPMultimodalVisionLanguage2025} to align both optical and SAR images. We will also use the latest Qwen3-8B~\parencite{yangQwen3TechnicalReport2025} for reasoning. Right: The training pipeline of the Qwen-VL series~\parencite{baiQwenVLVersatileVisionLanguage2023}.}
+    \end{figure}
+    \bottomleftrefs
+  \end{frame}
+\end{refsection}
+
+\begin{refsection}
+  \begin{frame}{Dataset: DisasterM3}
+    \begin{minipage}[t]{0.54\linewidth}
+      \vspace{0pt}
+      \includegraphics[height=0.7\textheight,keepaspectratio]{assets/disasterm3_2.png}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[t]{0.43\linewidth}
+      \vspace{0pt}
+      \textbf{Task taxonomy in the DisasterM3 dataset.}
+      \begin{itemize}
+        \item Each scene includes paired pre- and post-disaster images.
+        \item Post-disaster images are optical or SAR.
+        \item Nine tasks derive from five essential capabilities for bi-temporal disaster assessment and response:
+        \begin{itemize}
+          \item Recognition
+          \item Counting
+          \item Localization
+          \item Reasoning
+          \item Report generation
+        \end{itemize}
+        \item See~\parencite{wangDisasterM3RemoteSensing2025} for details.
+      \end{itemize}
+    \end{minipage}
+    \bottomleftrefs 
+  \end{frame}
+\end{refsection}
+
+\begin{refsection}
+  \begin{frame}{Pre-trained Models: Vision Encoder}
+  
+      \begin{figure}
+          \centering
+          \includegraphics[width=0.65\textwidth]{assets/dofaclip.png}
+          \caption{DOFA-CLIP aims to align diverse Earth observation data modalities into the language feature space~\parencite{xiongDOFACLIPMultimodalVisionLanguage2025}.}
+      \end{figure}
+      \bottomleftrefs
+  \end{frame}
+\end{refsection}
+
+\begin{refsection}
+  \begin{frame}{Pre-trained Models: Large Language Model}
+      \begin{table}[h]
+        \centering
+        \begin{tabular*}{\textwidth}{l @{\extracolsep{\fill}} cccc}
+          \toprule
+          Models & Layers & Heads (Q / KV) & Tie Embedding & Context Length \\
+          \midrule
+          Qwen3-0.6B & 28 & 16 / 8 & Yes & 32K \\
+          Qwen3-1.7B & 28 & 16 / 8 & Yes & 32K \\
+          Qwen3-4B   & 36 & 32 / 8 & Yes & 128K \\
+          \textbf{Qwen3-8B}   & \textbf{36} & \textbf{32 / 8} & \textbf{No}  & \textbf{128K} \\
+          Qwen3-14B  & 40 & 40 / 8 & No  & 128K \\
+          Qwen3-32B  & 64 & 64 / 8 & No  & 128K \\
+          \bottomrule
+        \end{tabular*}
+        \caption{Model architecture of Qwen3 dense models~\parencite{yangQwen3TechnicalReport2025}.}
+      \end{table}
+      \bottomleftrefs
+  \end{frame}
+\end{refsection}
+
+\begin{refsection}
+  \begin{frame}{Baseline: EarthDial}
+      \begin{figure}
+          \centering
+          \includegraphics[width=0.9\linewidth]{assets/earthdial.png}
+          \caption{EarthDial Architecture: The model can take a diverse set of inputs ranging from RGB to multispectral and time-series images~\parencite{soniEarthDialTurningMultisensory2025b}.}
+      \end{figure}
+      \bottomleftrefs
+  \end{frame}
+\end{refsection}

@@ -1,0 +1,114 @@
+% slide_template.tex
+
+\begin{refsection}
+  \begin{frame}{Outline}
+    
+      \tableofcontents
+      % \bottomleftrefs 
+  \end{frame}
+\end{refsection}
+
+\begin{refsection}
+  \begin{frame}{Motivation}
+      \textbf{Problem:} In real disasters, clean post-event optical imagery is often unavailable (clouds, smoke, night), but SAR provides reliable all-weather coverage. First responders need \textbf{fine-grained, building-level} situational awareness with natural-language answers, not just pixels and masks.
+
+      \vspace{0.5em}
+      \textbf{Gap:} Existing VLMs are mostly trained on natural images; they lack \textbf{remote-sensing domain knowledge}, \textbf{SAR understanding}, and \textbf{temporal reasoning}. Cross-modality (Optical$\leftrightarrow$SAR) alignment is hard due to physics and appearance gaps.
+
+      \vspace{0.5em}
+      \textbf{Opportunity:}
+      \begin{itemize}
+        \item \textbf{BRIGHT} dataset: Pre-event optical + post-event SAR with VHR labels for building-level damage across real events~\parencite{essd-2025-269}.
+        \item \textbf{DoFA-CLIP}: Language-aligned EO foundation model across modalities (incl. SAR/optical)~\parencite{xiongDOFACLIPMultimodalVisionLanguage2025}.
+        \item Recent RS VLMs (e.g., TEOChat~\parencite{irvinTEOChatLargeVisionLanguage2025}) show instruction-tuned MLLMs can converse about RS imagery, but are typically single-modality or single-time.
+      \end{itemize}
+
+      \vspace{0.5em}
+      \textbf{Goal:} Build a \textbf{temporal, cross-modality VLM} that ingests (pre) optical + (post) SAR + a prompt, and returns accurate, grounded, natural language outputs for disaster response.
+      
+      % \bottomleftrefs 
+  \end{frame}
+\end{refsection}
+
+\begin{refsection}
+  \begin{frame}{Proposed Framework}
+      % \begin{figure}
+      %     \centering
+      %     \includegraphics[width=0.8\textwidth]{placeholder_framework}
+      %     \caption{Cross-Modality Temporal VLM Architecture}
+      % \end{figure}
+      
+      \vspace{0.5em}
+      \textbf{Key Components:}
+      \begin{itemize}
+          \item Multi-modal encoder for optical and SAR imagery
+          \item Temporal reasoning module for pre/post event analysis
+          \item Cross-modality alignment and fusion
+          \item Language generation with domain-specific knowledge
+      \end{itemize}
+      
+      
+  \end{frame}
+\end{refsection}
+
+\begin{refsection}
+  \begin{frame}{Dataset: BRIGHT}
+      % \begin{figure}
+      %     \centering
+      %     \includegraphics[width=0.7\textwidth]{placeholder_bright}
+      %     \caption{BRIGHT Dataset Overview}
+      % \end{figure}
+      
+      \vspace{0.5em}
+      \textbf{Key Features:}
+      \begin{itemize}
+          \item Pre-event optical + post-event SAR pairs
+          \item Building-level damage annotations
+          \item Multiple disaster events and locations
+          \item High-resolution imagery
+      \end{itemize}
+      
+      % \bottomleftrefs 
+  \end{frame}
+\end{refsection}
+
+\begin{refsection}
+  \begin{frame}{Pre-trained Models}
+      \textbf{Vision Encoder: GeoLangBind}
+      \begin{itemize}
+          \item Language-aligned EO foundation model across modalities
+          \item Unified representation for optical and SAR imagery
+          \item Modality-aware knowledge agglomeration (MaKA) module
+          \item Trained on 2M+ EO image-text pairs
+      \end{itemize}
+      
+      \vspace{0.5em}
+      \textbf{MLP Projection:}
+      \begin{itemize}
+          \item Separate projection layers for optical and SAR
+          \item Maps visual features to LLM token space
+          \item Handles different modality statistics
+      \end{itemize}
+      
+      \vspace{0.5em}
+      \textbf{Large Language Model: Qwen-VL}
+      \begin{itemize}
+          \item Frozen, instruction-tuned multilingual LVLM
+          \item Preserves general world knowledge and dialogue capabilities
+          \item Only train adapters and visual-side modules
+          \item Strong performance on vision-language tasks
+      \end{itemize}
+      
+      % \bottomleftrefs 
+  \end{frame}
+\end{refsection}
+
+\newrefsection
+\begin{frame}[allowframebreaks]{References}
+  %\nocite{*}
+  \printbibliography[heading=none,section=1]
+  \printbibliography[heading=none,section=2]
+  \printbibliography[heading=none,section=3]
+  \printbibliography[heading=none,section=4]
+  \printbibliography[heading=none,section=5]
+\end{frame}
